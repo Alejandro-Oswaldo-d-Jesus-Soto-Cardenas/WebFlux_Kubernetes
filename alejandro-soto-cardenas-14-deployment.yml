@@ -18,6 +18,6 @@ spec:
       - name: alejandro-soto-cardenas-14-container
         image: alejandrosotocardenas/alejandro-webflux-nosql:1.1   # Reemplaza con tu imagen Docker Hub
         imagePullPolicy: IfNotPresent        # Evitar traer siempre la última versión si hay una actual
-        #envFrom:
-        #- secretRef:
-        #    name: alejandro-soto-cardenas-14-secret  # Esto cargará todos los valores como variables de entorno
+        envFrom:
+        - secretRef:
+            name: alejandro-soto-cardenas-14-secret  # Esto cargará todos los valores como variables de entorno
