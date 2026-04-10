@@ -1,0 +1,6 @@
+# kubectl create namespace alejandro-soto-cardenas-14-namespace (COMANDO)
+# kubectl apply -f alejandro-soto-cardenas-14-namespace.yml (yml)
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: alejandro-soto-cardenas-14-namespace

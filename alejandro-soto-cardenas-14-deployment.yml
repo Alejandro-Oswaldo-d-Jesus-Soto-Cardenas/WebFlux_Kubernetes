@@ -1,0 +1,23 @@
+# kubectl apply -f alejandro-soto-cardenas-14-deployment.yml
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: alejandro-soto-cardenas-14-deployment
+  namespace: alejandro-soto-cardenas-14-namespace
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: alejandro-soto-cardenas-14-deployment        # Debe coincidir con las etiquetas del Service
+  template:
+    metadata:
+      labels:
+        app: alejandro-soto-cardenas-14-deployment      # Debe coincidir con las etiquetas del Service
+    spec:
+      containers:
+      - name: alejandro-soto-cardenas-14-container
+        image: alejandrosotocardenas/alejandro-webflux-nosql:1.1   # Reemplaza con tu imagen Docker Hub
+        imagePullPolicy: IfNotPresent        # Evitar traer siempre la última versión si hay una actual
+        #envFrom:
+        #- secretRef:
+        #    name: alejandro-soto-cardenas-14-secret  # Esto cargará todos los valores como variables de entorno
